@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the DEMLNet manuscript and this
+  software release. Replace the manuscript citation when the final article
+  record becomes available.
+title: "DEMLNet: Mutual Learning of Degradation and Enhancement for UAV Low-Light Images"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Xianhong
+  - family-names: Li
+    given-names: Weihao
+version: 1.0.0
+license: MIT

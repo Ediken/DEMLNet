@@ -1,0 +1,19 @@
+project:
+  name: demlnet
+  gpu: 0
+
+model:
+  nf: 16
+
+path:
+  input: ./datasets/test/low
+  output: ./results/demlnet
+  weight: ./pretrain/demlnet_swen_epoch489.pth
+
+test:
+  pad_multiple: 8
+  tile_size: 512
+  tile_overlap: 64
+  save_compare: false
+  strict: true
+  suffix: .png

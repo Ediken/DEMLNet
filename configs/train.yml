@@ -1,0 +1,68 @@
+project:
+  name: demlnet
+  work_dir: ./experiments/demlnet
+  seed: 3407
+  gpu: 0
+  amp: true
+  deterministic: true
+
+data:
+  # Training images are not distributed with this repository.
+  normal_dir: ./datasets/train/normal
+  low_dir: ./datasets/train/low
+  pseudo_low_dir: ./experiments/demlnet/pseudo_pairs/low
+  pseudo_gt_dir: ./experiments/demlnet/pseudo_pairs/normal
+  img_size: 256
+  batch_size: 8
+  num_workers: 0
+
+stages:
+  train_degradation: true
+  generate_pairs: true
+  train_enhancement: true
+  train_mutual: true
+
+epochs:
+  degradation: 80
+  enhancement: 80
+  mutual: 500
+  # The main experiment starts S-WEN updates at mutual-learning epoch 21.
+  freeze_e_epochs: 20
+
+optim:
+  lr_d_stage1: 2.0e-5
+  lr_disc_stage1: 1.0e-5
+  lr_e_stage3: 5.0e-5
+  lr_d_mutual: 1.0e-5
+  lr_e_mutual: 2.0e-5
+  lr_disc_mutual: 5.0e-6
+
+loss:
+  degradation:
+    lambda_d_adv: 0.5
+    lambda_lum: 2.0
+    lambda_struct_hf: 0.2
+    lambda_black: 2.0
+    lambda_chroma: 0.05
+    lambda_tv: 0.01
+  enhancement:
+    lambda_e_recon: 1.0
+    lambda_e_hf: 0.5
+    lambda_e_s1: 0.05
+    lambda_e_exp: 0.2
+  exposure:
+    exp_bright_thr: 0.70
+    exp_white_thr: 0.92
+    exp_max_gain: 2.5
+    exp_max_delta: 0.25
+  mutual:
+    lambda_feedback: 5.0
+    lambda_d_hf: 0.5
+
+save:
+  sample_every: 10
+  save_every: 10
+
+weights:
+  d_weight: ""
+  e_weight: ""
