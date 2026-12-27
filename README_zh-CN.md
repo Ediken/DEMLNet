@@ -32,7 +32,7 @@ python inference.py --input path/to/low_light.png --output results/demo --weight
 | S-WEN 权重                           | 来源                          |
 | ---------------------------------- | --------------------------- |
 | pretrain/demlnet_swen_epoch489.pth | 主对比实验归档中的第 489 轮            |
-| pretrain/demlnet_swen.pth          | 较早一次 200 轮训练的第 196 轮，用于冒烟测试 |
+| pretrain/demlnet_swen.pth          | 较早一次 200 轮训练的第 196 轮 |
 
 两份文件均仅包含 S-WEN 推理参数。权重来源与 SHA-256 见[模型卡](MODEL_CARD.md)。
 

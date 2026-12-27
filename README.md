@@ -32,7 +32,7 @@ python inference.py --input path/to/low_light.png --output results/demo --weight
 | S-WEN checkpoint | Provenance |
 | --- | --- |
 | `demlnet_swen_epoch489.pth` | Epoch 489, archived main comparison checkpoint |
-| `demlnet_swen.pth` | Epoch 196 of an earlier 200-epoch run, used by the smoke test |
+| `demlnet_swen.pth` | Epoch 196 of an earlier 200-epoch run |
 
 Both files contain only the inference state dictionary. See the [model card](MODEL_CARD.md) for SHA-256 checksums and provenance.
 
